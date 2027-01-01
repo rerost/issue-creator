@@ -1,6 +1,6 @@
 package types
 
-import "github.com/google/go-github/v93/github"
+import "github.com/google/go-github/v94/github"
 
 type Issue struct {
 	Owner      string
