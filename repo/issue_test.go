@@ -26,9 +26,7 @@ func NewGithubClient(ctx context.Context) *github.Client {
 	ts := oauth2.StaticTokenSource(
 		&oauth2.Token{AccessToken: os.Getenv("TEST_TOKEN")},
 	)
-	tc := oauth2.NewClient(ctx, ts)
-
-	c, err := github.NewClient(github.WithHTTPClient(tc))
+	c, err := github.NewClient(github.WithTokenSource(ts))
 	if err != nil {
 		panic(err)
 	}
