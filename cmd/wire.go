@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/google/wire"
 	"github.com/rerost/issue-creator/domain/issue"
 	"github.com/rerost/issue-creator/domain/schedule"
@@ -25,9 +25,7 @@ func NewGithubClient(ctx context.Context, cfg Config) *github.Client {
 	ts := oauth2.StaticTokenSource(
 		&oauth2.Token{AccessToken: cfg.GithubAccessToken},
 	)
-	tc := oauth2.NewClient(ctx, ts)
-
-	c, err := github.NewClient(github.WithHTTPClient(tc))
+	c, err := github.NewClient(github.WithTokenSource(ts))
 	if err != nil {
 		panic(err)
 	}
